@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html,
+body {
+  background-color: #04060a;
+  color: #e6f1ff;
+  overflow-x: hidden;
+}
+
+/* Oculta scrollbars para una sensación más cinematográfica/kiosko */
+body::-webkit-scrollbar {
+  width: 8px;
+}
+body::-webkit-scrollbar-track {
+  background: #04060a;
+}
+body::-webkit-scrollbar-thumb {
+  background: #1b2733;
+  border-radius: 4px;
+}
+
+/* Selección de texto temática */
+::selection {
+  background: rgba(34, 211, 238, 0.3);
+  color: #ffffff;
+}
+
+/* Rejilla de fondo estilo "SOC / Mr. Robot" */
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Efecto de líneas de barrido tipo monitor CRT */
+.crt-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18),
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 50;
+  mix-blend-mode: multiply;
+}
+
+/* Texto con resplandor neón */
+.glow-cyan {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.6), 0 0 24px rgba(34, 211, 238, 0.3);
+}
+.glow-green {
+  text-shadow: 0 0 8px rgba(34, 255, 136, 0.6), 0 0 24px rgba(34, 255, 136, 0.25);
+}
+.glow-red {
+  text-shadow: 0 0 12px rgba(239, 68, 68, 0.7), 0 0 32px rgba(239, 68, 68, 0.4);
+}
+
+/* Cursor de terminal */
+.terminal-cursor::after {
+  content: "▋";
+  margin-left: 2px;
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Glitch de texto para la revelación */
+.glitch {
+  position: relative;
+}
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+}
+.glitch::before {
+  left: 2px;
+  text-shadow: -2px 0 #22d3ee;
+  clip-path: inset(0 0 50% 0);
+  animation: glitch-top 1.6s infinite linear alternate-reverse;
+}
+.glitch::after {
+  left: -2px;
+  text-shadow: 2px 0 #ef4444;
+  clip-path: inset(50% 0 0 0);
+  animation: glitch-bottom 1.4s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-top {
+  0% { transform: translate(0); }
+  50% { transform: translate(-3px, -1px); }
+  100% { transform: translate(2px, 1px); }
+}
+@keyframes glitch-bottom {
+  0% { transform: translate(0); }
+  50% { transform: translate(3px, 1px); }
+  100% { transform: translate(-2px, -1px); }
+}
